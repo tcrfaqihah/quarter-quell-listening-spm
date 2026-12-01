@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50th Quarter Quell: Eco-Arena Listening Challenge</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel for Capitol Regal Headers, Inter for Clean UI, JetBrains Mono for HUD Telemetry -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Arena & Audio Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --capitol-gold: #eab308;
+      --capitol-amber: #f59e0b;
+      --toxic-emerald: #10b981;
+      --volcanic-crimson: #ef4444;
+      --obsidian-bg: #090d16;
+      --panel-bg: rgba(15, 23, 42, 0.85);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--obsidian-bg);
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(234, 179, 8, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(239, 68, 68, 0.12) 0%, transparent 45%),
+        linear-gradient(to bottom, #070a12, #0f172a);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-capitol {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-hud {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Capitol Gold Glow & Borders */
+    .capitol-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .capitol-btn {
+      background: linear-gradient(135deg, #ca8a04 0%, #eab308 50%, #facc15 100%);
+      color: #090d16;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(234, 179, 8, 0.35);
+      transition: all 0.2s ease;
+    }
+    .capitol-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(234, 179, 8, 0.55);
+      filter: brightness(1.06);
+    }
+    .capitol-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .capitol-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Audio Equalizer Bars */
+    .eq-bar {
+      width: 4px;
+      height: 8px;
+      background-color: #eab308;
+      border-radius: 9999px;
+      transition: height 0.15s ease;
+    }
+    .playing .eq-bar {
+      animation: eqPulse 0.65s infinite ease-in-out alternate;
+    }
+    .playing .eq-bar:nth-child(2) { animation-delay: 0.15s; background-color: #10b981; }
+    .playing .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .playing .eq-bar:nth-child(4) { animation-delay: 0.1s; background-color: #10b981; }
+    .playing .eq-bar:nth-child(5) { animation-delay: 0.25s; }
+    .playing .eq-bar:nth-child(6) { animation-delay: 0.4s; background-color: #ef4444; }
+    .playing .eq-bar:nth-child(7) { animation-delay: 0.2s; }
+
+    @keyframes eqPulse {
+      0% { height: 6px; }
+      100% { height: 28px; }
+    }
+
+    /* Subtle Scanline Overlay */
+    .scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.22) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #eab308;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-500 selection:text-slate-950">
+
+  <!-- Top Capitol Gamemaker Header Bar -->
+  <header class="sticky top-0 z-40 border-b border-yellow-500/25 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Mockingjay / Quarter Quell Emblem SVG -->
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 via-amber-500 to-red-600 p-0.5 shadow-lg shadow-yellow-500/20 flex-shrink-0">
+          <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center">
+            <svg class="w-6 h-6 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="12,4 14.5,10 21,10 15.8,14 17.8,20 12,16.2 6.2,20 8.2,14 3,10 9.5,10" fill="rgba(234,179,8,0.25)"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-hud uppercase tracking-widest px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">50th Quarter Quell</span>
+            <span class="text-[10px] font-hud uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hidden sm:inline-block">SPM Form 5 Listening</span>
+          </div>
+          <h1 class="font-capitol text-base sm:text-lg font-bold text-yellow-400 tracking-wide">PANEM ECO-ARENA: MALAYSIA EDITION</h1>
+        </div>
+      </div>
+
+      <!-- Active Tribute Telemetry (Visible when logged in) -->
+      <div id="hudTelemetry" class="hidden flex items-center gap-3 sm:gap-5 text-xs font-hud">
+        <div class="bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-2">
+          <i class="fa-solid fa-user-shield text-yellow-400"></i>
+          <div>
+            <div class="text-[10px] text-slate-400">TRIBUTE</div>
+            <div id="hudUsername" class="font-bold text-slate-100 truncate max-w-[110px]">---</div>
+          </div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-2">
+          <i class="fa-solid fa-star text-emerald-400"></i>
+          <div>
+            <div class="text-[10px] text-slate-400">SCORE</div>
+            <div id="hudScore" class="font-bold text-emerald-400">0</div>
+          </div>
+        </div>
+        <button onclick="openLeaderboardModal()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-yellow-500/30 text-yellow-300 transition flex items-center gap-1.5" title="View Capitol Rankings">
+          <i class="fa-solid fa-trophy"></i>
+          <span class="hidden md:inline">Rankings</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1: REAPING LOGIN & ARENA BRIEFING                  -->
+    <!-- ========================================================= -->
+    <section id="loginScreen" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="capitol-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute inset-0 scanlines pointer-events-none opacity-40"></div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/15 border border-yellow-500/30 text-yellow-300 text-xs font-hud">
+              <span class="w-2 h-2 rounded-full bg-yellow-400 animate-ping"></span>
+              CAPITOL GAMEMAKER BROADCAST // FORM 5 ENGLISH
+            </div>
+            <h2 class="font-capitol text-3xl sm:text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-amber-500 leading-tight">
+              Sunrise on the Polluted Arena
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Welcome, Form 5 Tribute. For the <strong class="text-yellow-300">50th Quarter Quell</strong>, the arena appears to be a lush, golden paradise—yet every river, cloud, and valley hides real environmental threats facing <strong class="text-emerald-400">Malaysia</strong>.
+            </p>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              Sharpen your <strong class="text-white">English Listening skills</strong>. Intercept Capitol audio transmissions on the <strong class="text-yellow-200">causes, effects, and solutions of pollution in Malaysia</strong> across 3 Arena Sectors (45 tasks total, escalating from Easy to Difficult) to outrank rival tributes!
+            </p>
+
+            <!-- Arena Sectors Overview Badges -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="bg-slate-900/80 border border-emerald-500/30 rounded-2xl p-3">
+                <div class="text-xs font-hud text-emerald-400 font-semibold">SECTOR I • 15 TASKS</div>
+                <div class="text-sm font-bold text-white mt-0.5">Multiple Choice</div>
+                <div class="text-[11px] text-slate-400">The Golden Meadow</div>
+              </div>
+              <div class="bg-slate-900/80 border border-yellow-500/30 rounded-2xl p-3">
+                <div class="text-xs font-hud text-yellow-400 font-semibold">SECTOR II • 15 TASKS</div>
+                <div class="text-sm font-bold text-white mt-0.5">True / False</div>
+                <div class="text-[11px] text-slate-400">The Poisoned Brook</div>
+              </div>
+              <div class="bg-slate-900/80 border border-red-500/30 rounded-2xl p-3">
+                <div class="text-xs font-hud text-red-400 font-semibold">SECTOR III • 15 TASKS</div>
+                <div class="text-sm font-bold text-white mt-0.5">Fill in the Blanks</div>
+                <div class="text-[11px] text-slate-400">The Volcanic Edge</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tribute Login Form -->
+          <div class="lg:col-span-5 bg-slate-950/90 border border-yellow-500/40 rounded-2xl p-6 shadow-2xl space-y-5">
+            <div class="text-center border-b border-slate-800 pb-4">
+              <h3 class="font-capitol text-xl font-bold text-yellow-400">TRIBUTE REGISTRATION</h3>
+              <p class="text-xs text-slate-400 mt-1">Enter your callsign to record your score on the Capitol Leaderboard</p>
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+              <div>
+                <label for="usernameInput" class="block text-xs font-hud uppercase tracking-wider text-slate-300 mb-1.5">
+                  Tribute Username <span class="text-red-400">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-yellow-500">
+                    <i class="fa-solid fa-id-badge"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="usernameInput"
+                    required
+                    maxlength="24"
+                    placeholder="e.g. Aina_D12 or Haymitch_MY"
+                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="districtSelect" class="block text-xs font-hud uppercase tracking-wider text-slate-300 mb-1.5">
+                  Home District (State / Sector)
+                </label>
+                <select
+                  id="districtSelect"
+                  class="w-full px-3.5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-yellow-400 text-sm"
+                >
+                  <option value="District 1 (Kuala Lumpur)">District 1 — Kuala Lumpur (Luxury & Urban)</option>
+                  <option value="District 2 (Selangor)">District 2 — Selangor (Industry & Masonry)</option>
+                  <option value="District 3 (Penang)">District 3 — Penang (Electronics & Tech)</option>
+                  <option value="District 4 (Sabah & Sarawak)">District 4 — Sabah & Sarawak (Coasts & Forests)</option>
+                  <option value="District 5 (Johor)">District 5 — Johor (Power & Straits)</option>
+                  <option value="District 6 (Perak)">District 6 — Perak (Transport & Valleys)</option>
+                  <option value="District 9 (Kedah)">District 9 — Kedah (Rice Bowl & Grain)</option>
+                  <option value="District 11 (Pahang)">District 11 — Pahang (Agriculture & Highlands)</option>
+                  <option value="District 12 (Kelantan & Terengganu)">District 12 — East Coast (Resources)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-hud uppercase tracking-wider text-slate-300 mb-1.5">
+                  Arena Entry Mode
+                </label>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="gameMode" value="full" checked class="peer sr-only" />
+                    <div class="p-3 rounded-xl border border-slate-700 bg-slate-900 peer-checked:border-yellow-400 peer-checked:bg-yellow-500/10 text-center transition">
+                      <div class="font-bold text-white">Full Quell (45)</div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">All 3 Sectors (15 each)</div>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="gameMode" value="sector" class="peer sr-only" />
+                    <div class="p-3 rounded-xl border border-slate-700 bg-slate-900 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 text-center transition">
+                      <div class="font-bold text-white">Single Sector (15)</div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">Choose 1 Task Type</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Optional Single Sector Selector -->
+              <div id="singleSectorPicker" class="hidden">
+                <label for="sectorChoice" class="block text-xs font-hud uppercase tracking-wider text-emerald-300 mb-1.5">
+                  Select Target Sector
+                </label>
+                <select id="sectorChoice" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-emerald-500/50 text-white text-sm">
+                  <option value="mcq">Sector 1: Multiple Choice (15 Tasks)</option>
+                  <option value="tf">Sector 2: True / False (15 Tasks)</option>
+                  <option value="fib">Sector 3: Fill in the Blanks (15 Tasks)</option>
+                </select>
+              </div>
+
+              <div id="loginError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl p-2.5 text-center"></div>
+
+              <button type="submit" class="w-full capitol-btn py-3.5 px-6 rounded-xl text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                <span>Enter the 50th Arena</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Existing Users Leaderboard Preview on Login Screen -->
+      <div class="capitol-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="font-capitol text-xl font-bold text-yellow-400 flex items-center gap-2">
+              <i class="fa-solid fa-ranking-star"></i>
+              CAPITOL TRIBUTE STANDINGS (EXISTING PLAYERS)
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Current Form 5 tributes ranked by Arena Listening survival score</p>
+          </div>
+          <span class="text-xs font-hud px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+            LIVE LEADERBOARD
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs font-hud text-slate-400 uppercase">
+                <th class="py-3 px-3">Rank</th>
+                <th class="py-3 px-3">Tribute Username</th>
+                <th class="py-3 px-3 hidden sm:table-cell">District</th>
+                <th class="py-3 px-3">Accuracy</th>
+                <th class="py-3 px-3 text-right">Score</th>
+              </tr>
+            </thead>
+            <tbody id="loginLeaderboardBody" class="divide-y divide-slate-800/70">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 2: ACTIVE ARENA GAMEPLAY (LISTENING + QUESTIONS)   -->
+    <!-- ========================================================= -->
+    <section id="arenaScreen" class="hidden space-y-6">
+      <!-- Sector Navigation & Overall Progress -->
+      <div class="capitol-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="sectorBadge" class="px-3 py-1 rounded-full text-xs font-hud font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              SECTOR 1: THE GOLDEN MEADOW
+            </span>
+            <span id="difficultyBadge" class="px-3 py-1 rounded-full text-xs font-hud font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40">
+              EASY (LVL 1/15)
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs font-hud text-slate-300">
+            <span>Task <strong id="currentTaskNum" class="text-yellow-400">1</strong> of <strong id="totalTaskNum">45</strong></span>
+            <button onclick="confirmQuitArena()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-red-950/70 text-slate-400 hover:text-red-300 border border-slate-700 transition">
+              Exit Arena
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+          <div id="arenaProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-yellow-400 to-red-500 transition-all duration-300" style="width: 2%;"></div>
+        </div>
+
+        <!-- Quick Sector Jump Tabs (Only visible in Full Quell mode) -->
+        <div id="sectorTabs" class="grid grid-cols-3 gap-2 pt-1">
+          <button onclick="jumpToSector('mcq')" id="tab-mcq" class="py-2 px-3 rounded-xl text-xs font-semibold border transition text-center">
+            1. Multiple Choice (15)
+          </button>
+          <button onclick="jumpToSector('tf')" id="tab-tf" class="py-2 px-3 rounded-xl text-xs font-semibold border transition text-center">
+            2. True / False (15)
+          </button>
+          <button onclick="jumpToSector('fib')" id="tab-fib" class="py-2 px-3 rounded-xl text-xs font-semibold border transition text-center">
+            3. Fill in Blanks (15)
+          </button>
+        </div>
+      </div>
+
+      <!-- Capitol Audio Transmission Console -->
+      <div class="capitol-card rounded-3xl p-5 sm:p-7 border-yellow-500/40 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-hud text-yellow-400">
+              <i class="fa-solid fa-satellite-dish animate-pulse"></i>
+              <span>CAPITOL AUDIO INTERCEPT // LISTEN CAREFULLY</span>
+            </div>
+            <h3 id="audioContextTitle" class="text-base sm:text-lg font-bold text-white mt-1">
+              Transmission #01: Klang Valley Air Quality Alert
+            </h3>
+          </div>
+
+          <!-- Audio Equalizer Visual -->
+          <div id="equalizerBox" class="flex items-center gap-1.5 bg-slate-950/90 px-4 py-2.5 rounded-2xl border border-slate-800 self-start md:self-auto">
+            <span class="text-[10px] font-hud text-slate-400 mr-2" id="audioStatusText">READY</span>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
+        </div>
+
+        <!-- Audio Playback Controls -->
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button id="playAudioBtn" onclick="playCurrentAudio()" class="capitol-btn px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+            <i class="fa-solid fa-play"></i>
+            <span>Play Audio Transmission</span>
+          </button>
+
+          <button id="stopAudioBtn" onclick="stopAudio()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition flex items-center gap-2">
+            <i class="fa-solid fa-stop text-red-400"></i>
+            <span>Stop</span>
+          </button>
+
+          <button id="speedToggleBtn" onclick="toggleSpeechRate()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-yellow-300 border border-yellow-500/30 text-xs font-hud transition flex items-center gap-2">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Speed: <strong id="speedLabel">1.0x</strong></span>
+          </button>
+
+          <button onclick="toggleTranscript()" class="ml-auto px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-400 hover:text-emerald-300 border border-slate-700/80 text-xs font-hud transition flex items-center gap-1.5" title="Toggle transcript if device audio is muted">
+            <i class="fa-solid fa-closed-captioning"></i>
+            <span id="transcriptBtnText">Show Transcript</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Transcript Box (Accessibility / Subtitles) -->
+        <div id="transcriptBox" class="hidden mt-4 p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/30 text-sm text-slate-300 leading-relaxed">
+          <div class="text-[10px] font-hud uppercase tracking-wider text-emerald-400 mb-1">
+            <i class="fa-solid fa-file-audio mr-1"></i> Capitol Sub-Vocal Transcript:
+          </div>
+          <p id="transcriptText" class="italic text-slate-200"></p>
+        </div>
+      </div>
+
+      <!-- Question & Answer Response Card -->
+      <div class="capitol-card rounded-3xl p-5 sm:p-8 space-y-6">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="topicTag" class="text-xs font-hud uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg">
+              Topic: Air Pollution • Causes
+            </span>
+            <span id="pointsTag" class="text-xs font-hud text-yellow-400">
+              +100 PTS
+            </span>
+          </div>
+          <h4 id="questionPrompt" class="text-lg sm:text-xl font-bold text-white leading-snug">
+            Loading question...
+          </h4>
+        </div>
+
+        <!-- Dynamic Answer Input Area (MCQ / True-False / Fill in Blanks) -->
+        <div id="answerContainer" class="space-y-3">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Instant Feedback Banner (Shown right after submitting an answer) -->
+        <div id="instantFeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border transition-all">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"></div>
+            <div class="space-y-1 flex-1">
+              <div id="feedbackTitle" class="font-bold text-base"></div>
+              <p id="feedbackExplanation" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Footer Buttons -->
+        <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" onclick="navigateTask(-1)" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition disabled:opacity-40">
+            <i class="fa-solid fa-chevron-left mr-1"></i> Previous
+          </button>
+
+          <div class="flex items-center gap-3 ml-auto">
+            <button id="submitAnswerBtn" onclick="submitCurrentAnswer()" class="capitol-btn px-6 py-3 rounded-xl text-xs sm:text-sm uppercase tracking-wider">
+              Lock In Answer
+            </button>
+            <button id="nextBtn" onclick="navigateTask(1)" class="hidden px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider transition shadow-lg shadow-emerald-500/25">
+              Next Task <i class="fa-solid fa-chevron-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 3: FINAL ARENA DEBRIEF, FEEDBACK & RANKING         -->
+    <!-- ========================================================= -->
+    <section id="resultsScreen" class="hidden space-y-8">
+      <!-- Victor / Tribute Summary Hero -->
+      <div class="capitol-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden border-yellow-400/50">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-yellow-500/20 border border-yellow-400/40 text-yellow-300 text-xs font-hud mb-3">
+          <i class="fa-solid fa-crown"></i> 50TH QUARTER QUELL EVALUATION COMPLETE
+        </div>
+        <h2 id="resultHeadline" class="font-capitol text-3xl sm:text-4xl font-extrabold text-white">
+          Tribute Survival Report
+        </h2>
+        <p id="resultSubheadline" class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mt-2">
+          Your listening performance across Malaysia's environmental crisis sectors has been recorded by the Capitol Gamemakers.
+        </p>
+
+        <!-- Key Stat Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+          <div class="bg-slate-900/90 border border-yellow-500/30 rounded-2xl p-4">
+            <div class="text-xs font-hud text-slate-400">FINAL SCORE</div>
+            <div id="finalScoreStat" class="text-2xl sm:text-3xl font-extrabold text-yellow-400 mt-1">0</div>
+          </div>
+          <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-4">
+            <div class="text-xs font-hud text-slate-400">CORRECT ANSWERS</div>
+            <div id="finalCorrectStat" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">0 / 45</div>
+          </div>
+          <div class="bg-slate-900/90 border border-sky-500/30 rounded-2xl p-4">
+            <div class="text-xs font-hud text-slate-400">ACCURACY RATE</div>
+            <div id="finalAccuracyStat" class="text-2xl sm:text-3xl font-extrabold text-sky-400 mt-1">0%</div>
+          </div>
+          <div class="bg-slate-900/90 border border-purple-500/30 rounded-2xl p-4">
+            <div class="text-xs font-hud text-slate-400">ARENA RANK</div>
+            <div id="finalRankStat" class="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-1">#1</div>
+          </div>
+        </div>
+
+        <!-- Breakdown by Question Type -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 text-left">
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs font-hud text-emerald-400">SECTOR 1: MULTIPLE CHOICE</div>
+            <div id="breakdownMcq" class="text-lg font-bold text-white mt-1">0 / 15 Correct</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs font-hud text-yellow-400">SECTOR 2: TRUE / FALSE</div>
+            <div id="breakdownTf" class="text-lg font-bold text-white mt-1">0 / 15 Correct</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs font-hud text-red-400">SECTOR 3: FILL IN BLANKS</div>
+            <div id="breakdownFib" class="text-lg font-bold text-white mt-1">0 / 15 Correct</div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <button onclick="restartSameUser()" class="capitol-btn px-6 py-3.5 rounded-xl text-sm uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Re-Enter Arena</span>
+          </button>
+          <button onclick="switchTribute()" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-sm font-semibold transition flex items-center gap-2">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Switch Tribute / Login</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Updated Leaderboard -->
+      <div class="capitol-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-capitol text-xl font-bold text-yellow-400 flex items-center gap-2">
+              <i class="fa-solid fa-trophy"></i>
+              UPDATED CAPITOL ARENA RANKINGS
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Comparing your score against existing Form 5 tributes in Panem</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs font-hud text-slate-400 uppercase">
+                <th class="py-3 px-3">Rank</th>
+                <th class="py-3 px-3">Tribute Username</th>
+                <th class="py-3 px-3 hidden sm:table-cell">District</th>
+                <th class="py-3 px-3">Accuracy</th>
+                <th class="py-3 px-3 text-right">Score</th>
+              </tr>
+            </thead>
+            <tbody id="resultsLeaderboardBody" class="divide-y divide-slate-800/70">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detailed Correct vs Incorrect Answer Review Log -->
+      <div class="capitol-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <h3 class="font-capitol text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-clipboard-check text-emerald-400"></i>
+              GAMEMAKER ANSWER AUDIT (CORRECT VS. INCORRECT)
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Review every listening transmission, your response, and the verified answer</p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex items-center gap-2 text-xs font-hud">
+            <button onclick="filterReviewLog('all')" id="filter-all" class="px-3 py-1.5 rounded-lg bg-yellow-500 text-slate-950 font-bold">All</button>
+            <button onclick="filterReviewLog('correct')" id="filter-correct" class="px-3 py-1.5 rounded-lg bg-slate-800 text-emerald-400 border border-slate-700">Correct</button>
+            <button onclick="filterReviewLog('incorrect')" id="filter-incorrect" class="px-3 py-1.5 rounded-lg bg-slate-800 text-red-400 border border-slate-700">Incorrect</button>
+          </div>
+        </div>
+
+        <div id="reviewLogContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Leaderboard Modal (Accessible mid-game from header) -->
+  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="capitol-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 max-h-[85vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <h3 class="font-capitol text-xl font-bold text-yellow-400">CAPITOL TRIBUTE STANDINGS</h3>
+        <button onclick="closeLeaderboardModal()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-xs font-hud text-slate-400 uppercase">
+              <th class="py-2.5 px-3">Rank</th>
+              <th class="py-2.5 px-3">Tribute</th>
+              <th class="py-2.5 px-3 hidden sm:table-cell">District</th>
+              <th class="py-2.5 px-3">Accuracy</th>
+              <th class="py-2.5 px-3 text-right">Score</th>
+            </tr>
+          </thead>
+          <tbody id="modalLeaderboardBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Dialog (Replaces browser confirm()) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="capitol-card rounded-2xl max-w-md w-full p-6 space-y-4 border-red-500/40">
+      <h4 class="font-capitol text-lg font-bold text-red-400">Abandon the 50th Arena?</h4>
+      <p class="text-sm text-slate-300">If you exit now, your current progress will be submitted as-is or lost. Do you wish to finish and view your current evaluation?</p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Continue Playing</button>
+        <button onclick="finishGameEarly()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">End & View Results</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. QUESTION BANK: 45 FORM 5 LISTENING TASKS (15 MCQ, 15 T/F, 15 FIB)
+    // Topic: Pollution in Malaysia (Causes, Effects, and Solutions)
+    // Progressing from Easy (1-5) -> Medium (6-10) -> Difficult (11-15)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // =====================================================================
+      // SECTOR 1: MULTIPLE CHOICE (15 TASKS - EASY TO DIFFICULT)
+      // =====================================================================
+      {
+        id: "MCQ-01",
+        type: "mcq",
+        level: 1,
+        difficulty: "Easy",
+        topic: "Air Pollution • Causes",
+        title: "Transmission #01: Klang Valley Morning Traffic",
+        audioScript: "Good morning, Klang Valley listeners. According to the Department of Environment, the sharp rise in carbon monoxide levels along the Federal Highway this morning is mainly caused by heavy traffic congestion and exhaust fumes from private vehicles.",
+        question: "What is the main cause of the high carbon monoxide levels along the Federal Highway?",
+        options: [
+          "Open burning in nearby farms",
+          "Heavy traffic and vehicle exhaust fumes",
+          "Chemical waste from factories",
+          "Construction dust from new apartments"
+        ],
+        correctAnswer: 1,
+        explanation: "The broadcast states that heavy traffic congestion and exhaust fumes from private vehicles caused the rise in carbon monoxide."
+      },
+      {
+        id: "MCQ-02",
+        type: "mcq",
+        level: 2,
+        difficulty: "Easy",
+        topic: "Water Pollution • Causes",
+        title: "Transmission #02: Sungai Klang Cleanup Report",
+        audioScript: "Volunteers cleaning up Sungai Klang over the weekend collected over two tonnes of rubbish. Most of the waste blocking the river consisted of single-use plastic bags, food wrappers, and beverage bottles thrown into street drains.",
+        question: "What type of waste made up most of the rubbish collected from Sungai Klang?",
+        options: [
+          "Industrial scrap metal",
+          "Single-use plastics and food wrappers",
+          "Fallen tree branches",
+          "Old electronic appliances"
+        ],
+        correctAnswer: 1,
+        explanation: "The speaker specifically mentions single-use plastic bags, food wrappers, and beverage bottles."
+      },
+      {
+        id: "MCQ-03",
+        type: "mcq",
+        level: 3,
+        difficulty: "Easy",
+        topic: "Air Pollution • Effects",
+        title: "Transmission #03: Haze Health Advisory",
+        audioScript: "Attention Form 5 students. Due to unhealthy Air Pollutant Index readings in Shah Alam today, all outdoor sports and co-curricular activities are postponed. Students with asthma are advised to wear face masks and stay indoors.",
+        question: "Why have outdoor school activities in Shah Alam been postponed?",
+        options: [
+          "Heavy thunderstorms and flash floods",
+          "Unhealthy Air Pollutant Index readings",
+          "Water supply disruption at the school",
+          "Extreme heatwave warnings"
+        ],
+        correctAnswer: 1,
+        explanation: "Unhealthy Air Pollutant Index (API) readings prompted the school to postpone outdoor activities."
+      },
+      {
+        id: "MCQ-04",
+        type: "mcq",
+        level: 4,
+        difficulty: "Easy",
+        topic: "Land Pollution • Solutions",
+        title: "Transmission #04: Penang Recycling Campaign",
+        audioScript: "In Penang, the local council has introduced a 'Trash to Cash' weekend programme. Residents can bring separated paper, aluminium cans, and glass bottles to community centres in exchange for cash vouchers.",
+        question: "How does the Penang 'Trash to Cash' programme encourage recycling?",
+        options: [
+          "By giving free public transport passes",
+          "By exchanging separated recyclables for cash vouchers",
+          "By reducing monthly electricity bills",
+          "By offering free organic compost bags"
+        ],
+        correctAnswer: 1,
+        explanation: "Residents receive cash vouchers when they bring separated paper, aluminium cans, and glass bottles."
+      },
+      {
+        id: "MCQ-05",
+        type: "mcq",
+        level: 5,
+        difficulty: "Easy",
+        topic: "Noise Pollution • Causes",
+        title: "Transmission #05: Urban Noise Survey",
+        audioScript: "A recent survey in Johor Bahru revealed that residents living near major highways suffer from sleep disturbance. The primary source of this noise pollution is loud, modified exhaust pipes on motorcycles late at night.",
+        question: "What is the primary cause of late-night noise pollution reported in Johor Bahru?",
+        options: [
+          "Night market loudspeakers",
+          "Low-flying cargo aeroplanes",
+          "Modified exhaust pipes on motorcycles",
+          "24-hour railway construction"
+        ],
+        correctAnswer: 2,
+        explanation: "The report identifies loud, modified exhaust pipes on motorcycles as the main source of night-time noise."
+      },
+      {
+        id: "MCQ-06",
+        type: "mcq",
+        level: 6,
+        difficulty: "Medium",
+        topic: "Air Pollution • Causes & Effects",
+        title: "Transmission #06: Peatland Fires in Selangor",
+        audioScript: "Firefighters in Kuala Langat have been battling peatland fires for three days. Environmentalists explain that illegal land clearing for agriculture dries out the peat soil, making it catch fire easily and producing thick, choking smoke across nearby towns.",
+        question: "According to environmentalists, what triggers the peatland fires in Kuala Langat?",
+        options: [
+          "Lightning strikes during monsoon storms",
+          "Illegal land clearing that dries out the peat soil",
+          "Sparks from passing freight trains",
+          "Overheating solar panels in rural farms"
+        ],
+        correctAnswer: 1,
+        explanation: "Illegal land clearing for agriculture dries out the peat soil, causing it to ignite easily."
+      },
+      {
+        id: "MCQ-07",
+        type: "mcq",
+        level: 7,
+        difficulty: "Medium",
+        topic: "Water Pollution • Effects",
+        title: "Transmission #07: Marine Ecosystem Threat in Sabah",
+        audioScript: "Marine biologists in Semporna warn that untreated sewage and agricultural fertiliser runoff are flowing into coastal waters. This nutrient overload triggers rapid algae blooms that block sunlight and suffocate coral reefs.",
+        question: "How do algae blooms harm the coral reefs in Semporna?",
+        options: [
+          "They freeze the coastal water temperature",
+          "They block sunlight and suffocate the corals",
+          "They attract large predators that eat coral",
+          "They turn seawater into freshwater"
+        ],
+        correctAnswer: 1,
+        explanation: "Algae blooms block sunlight from reaching the reefs and deplete oxygen, suffocating the corals."
+      },
+      {
+        id: "MCQ-08",
+        type: "mcq",
+        level: 8,
+        difficulty: "Medium",
+        topic: "Land & E-Waste • Solutions",
+        title: "Transmission #08: E-Waste Collection Drive",
+        audioScript: "Many Malaysians store broken smartphones and old laptops in drawers because they are unsure how to dispose of them. The Department of Environment urges citizens to send electronic waste to licensed recovery facilities so toxic heavy metals like lead and mercury do not leak into landfills.",
+        question: "Why should e-waste be sent to licensed recovery facilities instead of normal landfills?",
+        options: [
+          "To prevent toxic heavy metals like lead and mercury from leaking",
+          "Because landfills only accept biodegradable garden waste",
+          "To earn tax exemptions from the Ministry of Education",
+          "Because old batteries can explode in recycling trucks"
+        ],
+        correctAnswer: 0,
+        explanation: "Licensed recovery facilities safely handle toxic heavy metals such as lead and mercury so they don't contaminate soil and groundwater."
+      },
+      {
+        id: "MCQ-09",
+        type: "mcq",
+        level: 9,
+        difficulty: "Medium",
+        topic: "Water Pollution • Solutions",
+        title: "Transmission #09: River of Life Initiative",
+        audioScript: "Under Kuala Lumpur's River of Life project, interceptor pipes were installed along the Gombak and Klang rivers. These pipes divert dirty wastewater from wet markets and restaurants to treatment plants before it can enter the river.",
+        question: "What is the main function of the interceptor pipes installed under the River of Life project?",
+        options: [
+          "To pump river water into city swimming pools",
+          "To divert dirty wastewater to treatment plants before it enters the river",
+          "To generate hydroelectric power for street lamps",
+          "To block boats from entering shallow river zones"
+        ],
+        correctAnswer: 1,
+        explanation: "Interceptor pipes capture wastewater from wet markets and eateries and route it to treatment facilities."
+      },
+      {
+        id: "MCQ-10",
+        type: "mcq",
+        level: 10,
+        difficulty: "Medium",
+        topic: "Air Pollution • Solutions",
+        title: "Transmission #10: Public Transit & EV Adoption",
+        audioScript: "To cut urban greenhouse gas emissions by 2030, the Malaysian government is expanding the MRT network and waiving import and excise duties on electric vehicles. Transport analysts note that shifting commuters from private petrol cars to rail transit yields the fastest drop in city smog.",
+        question: "According to transport analysts, what produces the fastest reduction in city smog?",
+        options: [
+          "Building wider highways for petrol cars",
+          "Shifting commuters from private petrol cars to rail transit",
+          "Banning all delivery motorcycles in city centres",
+          "Lowering petrol prices during festive seasons"
+        ],
+        correctAnswer: 1,
+        explanation: "Analysts emphasize that moving commuters from private petrol vehicles onto rail transit like the MRT reduces smog most rapidly."
+      },
+      {
+        id: "MCQ-11",
+        type: "mcq",
+        level: 11,
+        difficulty: "Hard",
+        topic: "Water Pollution • Industrial Crisis",
+        title: "Transmission #11: Lessons from Sungai Kim Kim",
+        audioScript: "Reflecting on the Sungai Kim Kim chemical dumping incident in Pasir Gudang, environmental engineers stressed that illegal disposal of marine oil sludge into rivers releases toxic volatile organic compounds. Hundreds of schoolchildren experienced nausea and breathing difficulties, prompting stricter real-time river sensor monitoring across industrial zones.",
+        question: "What direct measure was prompted by the toxic fumes released during the Sungai Kim Kim incident?",
+        options: [
+          "Relocating all schools to coastal islands",
+          "Stricter real-time river sensor monitoring across industrial zones",
+          "Shutting down all ports in southern Johor permanently",
+          "Replacing chemical factories with palm oil plantations"
+        ],
+        correctAnswer: 1,
+        explanation: "The incident led authorities to implement stricter real-time river sensor monitoring in industrial areas."
+      },
+      {
+        id: "MCQ-12",
+        type: "mcq",
+        level: 12,
+        difficulty: "Hard",
+        topic: "Plastic Pollution • Microplastics",
+        title: "Transmission #12: Microplastics in Malaysian Seafood",
+        audioScript: "A recent study by local marine researchers detected microplastic fibres inside commercial fish and cockles sold in coastal markets. These microscopic fragments originate from degraded synthetic fishing nets and washed-out plastic packaging, eventually entering the human food chain.",
+        question: "What does the research reveal about microplastics in Malaysian coastal waters?",
+        options: [
+          "They only affect deep-sea whales and not market fish",
+          "They originate from degraded fishing nets and packaging and enter the human food chain",
+          "They dissolve harmlessly within forty-eight hours in saltwater",
+          "They are caused exclusively by volcanic ash"
+        ],
+        correctAnswer: 1,
+        explanation: "Microplastics come from broken-down synthetic nets and plastic packaging, contaminating seafood consumed by humans."
+      },
+      {
+        id: "MCQ-13",
+        type: "mcq",
+        level: 13,
+        difficulty: "Hard",
+        topic: "Land Pollution • Leachate Control",
+        title: "Transmission #13: Sanitary Landfills vs. Open Dumps",
+        audioScript: "Unlike outdated open dumpsites, modern sanitary landfills in Selangor are lined with thick geomembrane layers. This engineering prevents leachate—a toxic liquid formed when rainwater filters through rotting garbage—from seeping into underground aquifers.",
+        question: "What is the purpose of the geomembrane lining in modern sanitary landfills?",
+        options: [
+          "To speed up the burning of household rubbish",
+          "To stop toxic leachate from contaminating underground water aquifers",
+          "To trap methane gas for immediate release into the sky",
+          "To attract migratory birds away from airports"
+        ],
+        correctAnswer: 1,
+        explanation: "Geomembrane liners act as a barrier preventing toxic leachate from seeping into groundwater aquifers."
+      },
+      {
+        id: "MCQ-14",
+        type: "mcq",
+        level: 14,
+        difficulty: "Hard",
+        topic: "Transboundary Haze • Regional Policy",
+        title: "Transmission #14: ASEAN Transboundary Haze Cooperation",
+        audioScript: "During the dry southwest monsoon, hotspot counts surge across the region. Experts argue that resolving transboundary haze requires not only regional diplomatic agreements, but also satellite hotspot verification and financial incentives for smallholders to adopt zero-burning land preparation.",
+        question: "Besides diplomatic agreements, what do experts say is needed to solve transboundary haze?",
+        options: [
+          "Cloud seeding over every forest every single day",
+          "Satellite hotspot verification and incentives for zero-burning farming",
+          "Banning all agricultural exports across Southeast Asia",
+          "Encouraging farmers to burn crops only at midnight"
+        ],
+        correctAnswer: 1,
+        explanation: "Experts highlight satellite hotspot verification and financial incentives for smallholders to use zero-burning methods."
+      },
+      {
+        id: "MCQ-15",
+        type: "mcq",
+        level: 15,
+        difficulty: "Hard",
+        topic: "Circular Economy • Extended Producer Responsibility",
+        title: "Transmission #15: Malaysia's Plastic Sustainability Roadmap",
+        audioScript: "Under Malaysia's Plastic Sustainability Roadmap, policymakers are introducing Extended Producer Responsibility, or EPR. Rather than placing the entire disposal burden on municipal councils and taxpayers, EPR legally requires manufacturers to fund the collection and recycling of the packaging they place on the market.",
+        question: "How does Extended Producer Responsibility (EPR) change waste management in Malaysia?",
+        options: [
+          "It forces consumers to pay double for all glass containers",
+          "It requires manufacturers to fund the collection and recycling of their own packaging",
+          "It shifts all recycling costs onto rural village councils",
+          "It eliminates the need for waste separation at home"
+        ],
+        correctAnswer: 1,
+        explanation: "EPR shifts financial responsibility onto manufacturers to fund the collection and recycling of their packaging."
+      },
+
+      // =====================================================================
+      // SECTOR 2: TRUE / FALSE (15 TASKS - EASY TO DIFFICULT)
+      // =====================================================================
+      {
+        id: "TF-01",
+        type: "tf",
+        level: 1,
+        difficulty: "Easy",
+        topic: "Air Pollution • Causes",
+        title: "Transmission #16: Open Burning Fines",
+        audioScript: "Under Malaysia's Environmental Quality Act, open burning of garden waste and rubbish is strictly prohibited, and offenders can be fined up to five hundred thousand ringgit.",
+        question: "Statement: Open burning of garden waste is legal in Malaysia as long as it is done in your own backyard.",
+        options: ["True", "False"],
+        correctAnswer: 1, // False
+        explanation: "False. Open burning of garden waste and rubbish is strictly prohibited under the Environmental Quality Act."
+      },
+      {
+        id: "TF-02",
+        type: "tf",
+        level: 2,
+        difficulty: "Easy",
+        topic: "Water Pollution • Effects",
+        title: "Transmission #17: Water Treatment Plant Shutdowns",
+        audioScript: "When chemical pollutants or diesel spills contaminate rivers in Selangor, water treatment plants have to shut down temporarily, leaving thousands of households without tap water.",
+        question: "Statement: River pollution in Selangor can force water treatment plants to stop operating temporarily.",
+        options: ["True", "False"],
+        correctAnswer: 0, // True
+        explanation: "True. Contamination from chemicals or diesel forces treatment plants to halt operations, causing water cuts."
+      },
+      {
+        id: "TF-03",
+        type: "tf",
+        level: 3,
+        difficulty: "Easy",
+        topic: "Plastic Pollution • Solutions",
+        title: "Transmission #18: No Plastic Bag Campaign",
+        audioScript: "Many supermarkets in Malaysia charge a minimum of twenty sen for each plastic carrier bag to encourage shoppers to bring their own reusable canvas bags.",
+        question: "Statement: Supermarkets charge twenty sen per plastic bag to motivate shoppers to use reusable bags.",
+        options: ["True", "False"],
+        correctAnswer: 0, // True
+        explanation: "True. The 20-sen levy discourages single-use plastic bags and promotes reusable bags."
+      },
+      {
+        id: "TF-04",
+        type: "tf",
+        level: 4,
+        difficulty: "Easy",
+        topic: "Air Pollution • Effects",
+        title: "Transmission #19: Acid Rain Damage",
+        audioScript: "Sulphur dioxide and nitrogen oxides released by coal power plants and factories mix with rainwater to form acid rain, which corrodes buildings and harms forest trees.",
+        question: "Statement: Acid rain only affects ocean fish and has no effect on buildings or trees.",
+        options: ["True", "False"],
+        correctAnswer: 1, // False
+        explanation: "False. The audio clearly states that acid rain corrodes buildings and harms forest trees."
+      },
+      {
+        id: "TF-05",
+        type: "tf",
+        level: 5,
+        difficulty: "Easy",
+        topic: "Land Pollution • Solutions",
+        title: "Transmission #20: School Composting Project",
+        audioScript: "Students at SMK Taman Melawati turn leftover canteen vegetable scraps and dry leaves into nutrient-rich organic compost for the school herb garden.",
+        question: "Statement: The students use canteen vegetable scraps and dry leaves to make organic compost.",
+        options: ["True", "False"],
+        correctAnswer: 0, // True
+        explanation: "True. Vegetable scraps and dry leaves are composted to fertilise the school herb garden."
+      },
+      {
+        id: "TF-06",
+        type: "tf",
+        level: 6,
+        difficulty: "Medium",
+        topic: "Water Pollution • Causes",
+        title: "Transmission #21: Used Cooking Oil Disposal",
+        audioScript: "Pouring used cooking oil down the kitchen sink is a major cause of clogged public sewers in Malaysian cities, as the grease hardens into solid fatbergs inside underground pipes.",
+        question: "Statement: Used cooking oil dissolves completely in water and helps keep underground sewer pipes clean.",
+        options: ["True", "False"],
+        correctAnswer: 1, // False
+        explanation: "False. Used cooking oil hardens into solid fatbergs that clog public sewer pipes."
+      },
+      {
+        id: "TF-07",
+        type: "tf",
+        level: 7,
+        difficulty: "Medium",
+        topic: "Noise Pollution • Solutions",
+        title: "Transmission #22: Highway Noise Barriers",
+        audioScript: "To protect residential neighbourhoods in Subang Jaya from constant highway roar, engineers installed tall acoustic sound barriers alongside the expressway.",
+        question: "Statement: Acoustic sound barriers were built along the expressway to reduce highway noise for nearby homes.",
+        options: ["True", "False"],
+        correctAnswer: 0, // True
+        explanation: "True. Tall acoustic sound barriers shield Subang Jaya neighbourhoods from expressway noise."
+      },
+      {
+        id: "TF-08",
+        type: "tf",
+        level: 8,
+        difficulty: "Medium",
+        topic: "Water Pollution • Solutions",
+        title: "Transmission #23: EM Mud Balls",
+        audioScript: "Community groups in Melaka toss Effective Microorganism, or EM, mud balls into polluted rivers. The beneficial bacteria inside these mud balls help break down organic sludge and reduce foul odours.",
+        question: "Statement: EM mud balls contain beneficial bacteria that help break down organic river sludge.",
+        options: ["True", "False"],
+        correctAnswer: 0, // True
+        explanation: "True. Effective Microorganism mud balls introduce helpful bacteria to digest organic sludge and cut odours."
+      },
+      {
+        id: "TF-09",
+        type: "tf",
+        level: 9,
+        difficulty: "Medium",
+        topic: "Air Pollution • Effects",
+        title: "Transmission #24: Fine Particulate Matter PM2.5",
+        audioScript: "Health specialists warn that fine particulate matter known as PM2.5 is far more dangerous than coarse dust because its microscopic size allows it to penetrate deep into the lungs and enter the bloodstream.",
+        question: "Statement: PM2.5 particles are harmless because they are too large to enter human lungs.",
+        options: ["True", "False"],
+        correctAnswer: 1, // False
+        explanation: "False. PM2.5 particles are microscopic, allowing them to penetrate deep into the lungs and bloodstream."
+      },
+      {
+        id: "TF-10",
+        type: "tf",
+        level: 10,
+        difficulty: "Medium",
+        topic: "Land Pollution • Causes",
+        title: "Transmission #25: Illegal Dumping Hotspots",
+        audioScript: "Despite ample municipal bins, unscrupulous contractors still dump construction rubble in isolated oil palm estates at night to avoid paying landfill tipping fees.",
+        question: "Statement: Some contractors illegally dump construction waste in secluded estates to avoid paying landfill fees.",
+        options: ["True", "False"],
+        correctAnswer: 0, // True
+        explanation: "True. Contractors dump rubble in isolated estates to evade landfill tipping charges."
+      },
+      {
+        id: "TF-11",
+        type: "tf",
+        level: 11,
+        difficulty: "Hard",
+        topic: "Light & Ecological Pollution • Effects",
+        title: "Transmission #26: Turtle Nesting Beaches in Terengganu",
+        audioScript: "Conservationists in Terengganu caution that bright artificial beachfront lighting disorients newly hatched sea turtles, causing them to crawl inland toward roads instead of following natural moonlight toward the sea.",
+        question: "Statement: Bright beachfront lights help baby sea turtles find their way safely to the ocean.",
+        options: ["True", "False"],
+        correctAnswer: 1, // False
+        explanation: "False. Artificial lights confuse hatchlings, leading them inland toward roads instead of the sea."
+      },
+      {
+        id: "TF-12",
+        type: "tf",
+        level: 12,
+        difficulty: "Hard",
+        topic: "Agricultural Pollution • Causes & Effects",
+        title: "Transmission #27: Palm Oil Mill Effluent (POME)",
+        audioScript: "If raw Palm Oil Mill Effluent is discharged into rivers without proper anaerobic pond treatment, its high organic load rapidly depletes dissolved oxygen in the water, causing mass fish deaths.",
+        question: "Statement: Untreated Palm Oil Mill Effluent causes mass fish deaths by depleting dissolved oxygen in rivers.",
+        options: ["True", "False"],
+        correctAnswer: 0, // True
+        explanation: "True. High organic matter in untreated POME consumes dissolved oxygen, suffocating aquatic life."
+      },
+      {
+        id: "TF-13",
+        type: "tf",
+        level: 13,
+        difficulty: "Hard",
+        topic: "Urban Heat & Air • Solutions",
+        title: "Transmission #28: Urban Green Lungs",
+        audioScript: "Urban planners note that preserving forest reserves like Bukit Nanas and creating pocket parks not only absorbs carbon dioxide, but also cools down surrounding concrete districts through evapotranspiration.",
+        question: "Statement: Urban parks like Bukit Nanas only improve city scenery and cannot lower surrounding air temperatures.",
+        options: ["True", "False"],
+        correctAnswer: 1, // False
+        explanation: "False. Urban forests absorb CO2 and cool surrounding areas via evapotranspiration."
+      },
+      {
+        id: "TF-14",
+        type: "tf",
+        level: 14,
+        difficulty: "Hard",
+        topic: "Water Security • Solutions",
+        title: "Transmission #29: Rainwater Harvesting Systems",
+        audioScript: "Several new green-certified schools in Putrajaya capture rainwater from rooftops into storage tanks for flushing toilets and watering plants, reducing both stormwater runoff pollution and treated water demand.",
+        question: "Statement: Harvesting rooftop rainwater helps lower treated water usage while reducing polluted stormwater runoff.",
+        options: ["True", "False"],
+        correctAnswer: 0, // True
+        explanation: "True. Using stored rainwater for non-potable tasks cuts treated water demand and reduces urban runoff."
+      },
+      {
+        id: "TF-15",
+        type: "tf",
+        level: 15,
+        difficulty: "Hard",
+        topic: "Environmental Governance • Solutions",
+        title: "Transmission #30: Environmental Impact Assessment (EIA)",
+        audioScript: "Before any major highway, quarry, or coastal reclamation project can begin in Malaysia, developers must submit an Environmental Impact Assessment, though experts emphasize that strict post-approval enforcement is equally vital to prevent siltation.",
+        question: "Statement: Submitting an Environmental Impact Assessment guarantees zero pollution without any need for enforcement after approval.",
+        options: ["True", "False"],
+        correctAnswer: 1, // False
+        explanation: "False. Experts stress that strict enforcement after approval is equally necessary to prevent river siltation and pollution."
+      },
+
+      // =====================================================================
+      // SECTOR 3: FILL IN THE BLANKS (15 TASKS - EASY TO DIFFICULT)
+      // =====================================================================
+      {
+        id: "FIB-01",
+        type: "fib",
+        level: 1,
+        difficulty: "Easy",
+        topic: "Air Pollution • Monitoring",
+        title: "Transmission #31: Reading the Haze Index",
+        audioScript: "When the Air Pollutant Index rises above one hundred, the air quality in Malaysia is officially classified as unhealthy.",
+        question: "Complete the sentence: When the Air Pollutant Index exceeds 100, air quality is classified as __________.",
+        correctAnswer: "unhealthy",
+        acceptedAnswers: ["unhealthy"],
+        hint: "Starts with 'u' (9 letters) — describes air that is bad for your health.",
+        explanation: "According to Malaysian DOE standards mentioned in the audio, an API above 100 is classified as 'unhealthy'."
+      },
+      {
+        id: "FIB-02",
+        type: "fib",
+        level: 2,
+        difficulty: "Easy",
+        topic: "Land Pollution • Solutions",
+        title: "Transmission #32: The 3Rs Habit",
+        audioScript: "Environmental clubs teach students to practise the three Rs every day: reduce, reuse, and recycle.",
+        question: "Complete the sentence: The three Rs of waste management are reduce, reuse, and __________.",
+        correctAnswer: "recycle",
+        acceptedAnswers: ["recycle"],
+        hint: "Starts with 'r' (7 letters) — turning used items into new materials.",
+        explanation: "The three Rs are reduce, reuse, and recycle."
+      },
+      {
+        id: "FIB-03",
+        type: "fib",
+        level: 3,
+        difficulty: "Easy",
+        topic: "Water Pollution • Causes",
+        title: "Transmission #33: Flash Floods in Kuala Lumpur",
+        audioScript: "Heavy tropical rainstorms often trigger flash floods in city streets when drains are choked with discarded plastic rubbish.",
+        question: "Complete the sentence: Discarded plastic rubbish blocks city drains and triggers flash __________ during heavy rain.",
+        correctAnswer: "floods",
+        acceptedAnswers: ["floods", "flood"],
+        hint: "Starts with 'f' (6 letters) — overflowing water covering city streets.",
+        explanation: "Blocked drains prevent rainwater from flowing away, causing flash floods."
+      },
+      {
+        id: "FIB-04",
+        type: "fib",
+        level: 4,
+        difficulty: "Easy",
+        topic: "Air Pollution • Solutions",
+        title: "Transmission #34: Carpooling to School",
+        audioScript: "Parents who share rides through carpooling can cut morning traffic congestion and lower carbon emissions around school gates.",
+        question: "Complete the sentence: Sharing rides through __________ helps reduce traffic congestion and carbon emissions.",
+        correctAnswer: "carpooling",
+        acceptedAnswers: ["carpooling", "car pooling"],
+        hint: "Starts with 'c' (10 letters) — travelling together in one car.",
+        explanation: "Carpooling reduces the total number of cars on the road."
+      },
+      {
+        id: "FIB-05",
+        type: "fib",
+        level: 5,
+        difficulty: "Easy",
+        topic: "Water Pollution • Effects",
+        title: "Transmission #35: Oil Spills in the Straits",
+        audioScript: "Illegal tank cleaning by cargo ships in the Straits of Malacca leaves thick black oil slicks that coat mangrove roots and seabirds.",
+        question: "Complete the sentence: Illegal tank cleaning by ships leaves thick black __________ slicks in the Straits of Malacca.",
+        correctAnswer: "oil",
+        acceptedAnswers: ["oil"],
+        hint: "Starts with 'o' (3 letters) — dark petroleum liquid.",
+        explanation: "Cargo ships illegally discharging sludge create oil slicks."
+      },
+      {
+        id: "FIB-06",
+        type: "fib",
+        level: 6,
+        difficulty: "Medium",
+        topic: "Land Pollution • Solutions",
+        title: "Transmission #36: Mandatory Waste Separation",
+        audioScript: "Under the Solid Waste Management Act, households in several Malaysian states must practise waste separation at source by sorting recyclables from organic kitchen waste.",
+        question: "Complete the sentence: Households must practise waste __________ at source by sorting recyclables from kitchen waste.",
+        correctAnswer: "separation",
+        acceptedAnswers: ["separation", "segregation"],
+        hint: "Starts with 's' (10 letters) — dividing different types of waste.",
+        explanation: "Waste separation at source keeps recyclable paper, plastic, and metal clean."
+      },
+      {
+        id: "FIB-07",
+        type: "fib",
+        level: 7,
+        difficulty: "Medium",
+        topic: "Air Pollution • Causes",
+        title: "Transmission #37: Factory Smokestacks",
+        audioScript: "Factories operating without proper air scrubbers release dark industrial smoke containing sulphur dioxide into the atmosphere.",
+        question: "Complete the sentence: Factories without air scrubbers release smoke containing __________ dioxide.",
+        correctAnswer: "sulphur",
+        acceptedAnswers: ["sulphur", "sulfur"],
+        hint: "Starts with 's' (7 letters) — a yellow non-metal element whose gas causes acid rain.",
+        explanation: "Sulphur dioxide is a major industrial air pollutant that contributes to acid rain."
+      },
+      {
+        id: "FIB-08",
+        type: "fib",
+        level: 8,
+        difficulty: "Medium",
+        topic: "Water Pollution • Causes",
+        title: "Transmission #38: Highland Farming Runoff",
+        audioScript: "In Cameron Highlands, excessive use of chemical pesticides and fertilisers on steep farms washes into nearby streams during rainstorms.",
+        question: "Complete the sentence: Excessive chemical __________ and fertilisers from highland farms wash into streams during rain.",
+        correctAnswer: "pesticides",
+        acceptedAnswers: ["pesticides", "pesticide"],
+        hint: "Starts with 'p' (10 letters) — chemicals sprayed to kill insects on crops.",
+        explanation: "Pesticides and fertilisers run off steep slopes into rivers."
+      },
+      {
+        id: "FIB-09",
+        type: "fib",
+        level: 9,
+        difficulty: "Medium",
+        topic: "Land Pollution • Solutions",
+        title: "Transmission #39: Biodegradable Alternatives",
+        audioScript: "To replace polystyrene food containers, hawkers in Melaka are switching to biodegradable packaging made from sugarcane bagasse and cornstarch.",
+        question: "Complete the sentence: Hawkers are replacing polystyrene with __________ packaging made from sugarcane fibres.",
+        correctAnswer: "biodegradable",
+        acceptedAnswers: ["biodegradable"],
+        hint: "Starts with 'b' (13 letters) — capable of decomposing naturally by bacteria.",
+        explanation: "Biodegradable packaging breaks down naturally without leaving permanent plastic waste."
+      },
+      {
+        id: "FIB-10",
+        type: "fib",
+        level: 10,
+        difficulty: "Medium",
+        topic: "Water & Soil • Solutions",
+        title: "Transmission #40: Mangrove Reforestation",
+        audioScript: "Replanting mangrove forests along the Selangor coast acts as a natural bio-shield that filters coastal pollutants and prevents soil erosion.",
+        question: "Complete the sentence: Mangrove forests act as a natural shield that filters pollutants and prevents soil __________.",
+        correctAnswer: "erosion",
+        acceptedAnswers: ["erosion"],
+        hint: "Starts with 'e' (7 letters) — gradual wearing away of soil by waves or wind.",
+        explanation: "Mangrove roots trap sediment and prevent coastal soil erosion."
+      },
+      {
+        id: "FIB-11",
+        type: "fib",
+        level: 11,
+        difficulty: "Hard",
+        topic: "Water Pollution • River Siltation",
+        title: "Transmission #41: Deforestation & Muddy Rivers",
+        audioScript: "Uncontrolled logging in upstream water catchment areas strips away tree roots, causing severe river siltation that turns clear streams muddy brown.",
+        question: "Complete the sentence: Uncontrolled upstream logging strips away tree roots and causes severe river __________.",
+        correctAnswer: "siltation",
+        acceptedAnswers: ["siltation", "sedimentation"],
+        hint: "Starts with 's' (9 letters) — clogging of a river with fine soil and mud particles.",
+        explanation: "River siltation occurs when eroded soil washes into waterways, making them shallow and muddy."
+      },
+      {
+        id: "FIB-12",
+        type: "fib",
+        level: 12,
+        difficulty: "Hard",
+        topic: "Air & Climate • Solutions",
+        title: "Transmission #42: Renewable Solar Energy",
+        audioScript: "By installing rooftop solar panels under the Net Energy Metering scheme, Malaysian factories can generate clean electricity and reduce their reliance on fossil fuels.",
+        question: "Complete the sentence: Rooftop solar panels generate clean electricity and reduce reliance on __________ fuels.",
+        correctAnswer: "fossil",
+        acceptedAnswers: ["fossil"],
+        hint: "Starts with 'f' (6 letters) — coal, oil, and natural gas.",
+        explanation: "Solar power decreases dependence on coal and natural gas (fossil fuels)."
+      },
+      {
+        id: "FIB-13",
+        type: "fib",
+        level: 13,
+        difficulty: "Hard",
+        topic: "Water Pollution • Aquatic Ecology",
+        title: "Transmission #43: Eutrophication in Lakes",
+        audioScript: "When phosphate-rich detergents and sewage enter stagnant lakes, they trigger eutrophication—a process that causes explosive weed growth and kills aquatic life.",
+        question: "Complete the sentence: Phosphate-rich sewage entering lakes triggers __________, leading to explosive algae growth.",
+        correctAnswer: "eutrophication",
+        acceptedAnswers: ["eutrophication"],
+        hint: "Starts with 'e' (14 letters) — excessive richness of nutrients in a body of water.",
+        explanation: "Eutrophication is nutrient enrichment that causes dense plant growth and animal death from lack of oxygen."
+      },
+      {
+        id: "FIB-14",
+        type: "fib",
+        level: 14,
+        difficulty: "Hard",
+        topic: "Waste Management • Solutions",
+        title: "Transmission #44: Converting Landfill Gas",
+        audioScript: "Modern waste-to-energy plants in Malaysia capture harmful methane gas emitted by decomposing organic waste and convert it into renewable electricity.",
+        question: "Complete the sentence: Waste-to-energy plants capture harmful __________ gas from decomposing waste to produce electricity.",
+        correctAnswer: "methane",
+        acceptedAnswers: ["methane"],
+        hint: "Starts with 'm' (7 letters) — a potent greenhouse gas produced by rotting organic matter.",
+        explanation: "Landfills emit methane, which can be captured and burned cleanly to generate electricity."
+      },
+      {
+        id: "FIB-15",
+        type: "fib",
+        level: 15,
+        difficulty: "Hard",
+        topic: "Environmental Enforcement • Solutions",
+        title: "Transmission #45: Citizen Whistleblowing",
+        audioScript: "The Department of Environment encourages citizens to become environmental stewards by reporting illegal toxic dumping immediately through its toll-free hotline.",
+        question: "Complete the sentence: Citizens can help protect nature by reporting illegal dumping via the DOE toll-free __________.",
+        correctAnswer: "hotline",
+        acceptedAnswers: ["hotline"],
+        hint: "Starts with 'h' (7 letters) — a direct telephone line set up for emergencies or reporting.",
+        explanation: "Public reporting via the DOE toll-free hotline enables rapid enforcement against polluters."
+      }
+    ];
+
+    // =========================================================================
+    // 2. EXISTING USERS LEADERBOARD SEED DATA (MALAYSIAN FORM 5 TRIBUTES)
+    // =========================================================================
+    const DEFAULT_LEADERBOARD = [
+      { username: "Aina_D12", district: "District 12 (Kelantan & Terengganu)", score: 4100, correct: 41, total: 45, accuracy: 91 },
+      { username: "MarcusTan_D3", district: "District 3 (Penang)", score: 3800, correct: 38, total: 45, accuracy: 84 },
+      { username: "Kavita_D2", district: "District 2 (Selangor)", score: 3500, correct: 35, total: 45, accuracy: 78 },
+      { username: "Danial_D1", district: "District 1 (Kuala Lumpur)", score: 3100, correct: 31, total: 45, accuracy: 69 },
+      { username: "RachelLim_D4", district: "District 4 (Sabah & Sarawak)", score: 2700, correct: 27, total: 45, accuracy: 60 },
+      { username: "Hafiz_D5", district: "District 5 (Johor)", score: 2200, correct: 22, total: 45, accuracy: 49 },
+      { username: "SitiNadia_D9", district: "District 9 (Kedah)", score: 1800, correct: 18, total: 45, accuracy: 40 }
+    ];
+
+    const STORAGE_KEY = "panem_eco_arena_leaderboard_v1";
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      username: "",
+      district: "",
+      mode: "full", // 'full' or 'sector'
+      selectedSector: "mcq",
+      activeQuestions: [],
+      currentIndex: 0,
+      userAnswers: {}, // { questionId: { userValue, isCorrect, pointsEarned } }
+      score: 0,
+      speechRate: 1.0,
+      isPlaying: false,
+      showTranscript: false
+    };
+
+    // =========================================================================
+    // 4. LEADERBOARD MANAGEMENT (LOCALSTORAGE + EXISTING PLAYERS)
+    // =========================================================================
+    function getLeaderboard() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!stored) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_LEADERBOARD));
+          return [...DEFAULT_LEADERBOARD];
+        }
+        return JSON.parse(stored);
+      } catch (e) {
+        return [...DEFAULT_LEADERBOARD];
+      }
+    }
+
+    function savePlayerToLeaderboard(entry) {
+      const board = getLeaderboard();
+      const existingIdx = board.findIndex(
+        (item) => item.username.toLowerCase() === entry.username.toLowerCase()
+      );
+      if (existingIdx !== -1) {
+        // Keep highest score or update latest run
+        if (entry.score >= board[existingIdx].score) {
+          board[existingIdx] = entry;
+        }
+      } else {
+        board.push(entry);
+      }
+      board.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(board));
+      } catch (e) {
+        console.warn("Could not persist leaderboard to localStorage.");
+      }
+      return board;
+    }
+
+    function renderLeaderboardTable(tbodyId, highlightUsername = "") {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      const board = getLeaderboard().sort((a, b) => b.score - a.score || b.accuracy - a.accuracy);
+
+      tbody.innerHTML = board.map((player, index) => {
+        const rank = index + 1;
+        const isCurrent = highlightUsername && player.username.toLowerCase() === highlightUsername.toLowerCase();
+        let rankBadge = `<span class="font-hud text-slate-400">#${rank}</span>`;
+        if (rank === 1) rankBadge = `<span class="inline-flex items-center gap-1 font-hud font-bold text-yellow-400"><i class="fa-solid fa-crown"></i> #1</span>`;
+        else if (rank === 2) rankBadge = `<span class="font-hud font-bold text-slate-200">#2</span>`;
+        else if (rank === 3) rankBadge = `<span class="font-hud font-bold text-amber-600">#3</span>`;
+
+        return `
+          <tr class="${isCurrent ? 'bg-yellow-500/15 border-l-4 border-l-yellow-400' : 'hover:bg-slate-900/60'} transition">
+            <td class="py-3 px-3">${rankBadge}</td>
+            <td class="py-3 px-3 font-semibold ${isCurrent ? 'text-yellow-300' : 'text-white'}">
+              ${escapeHtml(player.username)}
+              ${isCurrent ? '<span class="ml-2 text-[10px] font-hud uppercase px-1.5 py-0.5 rounded bg-yellow-400 text-slate-950 font-bold">YOU</span>' : ''}
+            </td>
+            <td class="py-3 px-3 text-xs text-slate-400 hidden sm:table-cell">${escapeHtml(player.district)}</td>
+            <td class="py-3 px-3 font-hud text-xs text-emerald-400">${player.accuracy}% (${player.correct}/${player.total})</td>
+            <td class="py-3 px-3 text-right font-hud font-bold text-yellow-400">${player.score.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 5. LOGIN & GAME INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderLeaderboardTable("loginLeaderboardBody");
+
+      // Toggle single-sector picker visibility
+      document.querySelectorAll('input[name="gameMode"]').forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          const picker = document.getElementById("singleSectorPicker");
+          if (e.target.value === "sector") {
+            picker.classList.remove("hidden");
+          } else {
+            picker.classList.add("hidden");
+          }
+        });
+      });
+
+      // Handle Tribute Login Submit
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const rawName = document.getElementById("usernameInput").value.trim();
+        const errorBox = document.getElementById("loginError");
+
+        if (rawName.length < 2) {
+          errorBox.textContent = "Please enter a valid Tribute Username (at least 2 characters).";
+          errorBox.classList.remove("hidden");
+          return;
+        }
+        errorBox.classList.add("hidden");
+
+        state.username = rawName;
+        state.district = document.getElementById("districtSelect").value;
+        state.mode = document.querySelector('input[name="gameMode"]:checked').value;
+        state.selectedSector = document.getElementById("sectorChoice").value;
+
+        startArenaSession();
+      });
+    });
+
+    function startArenaSession() {
+      stopAudio();
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.score = 0;
+
+      if (state.mode === "full") {
+        state.activeQuestions = [...QUESTION_BANK];
+        document.getElementById("sectorTabs").classList.remove("hidden");
+      } else {
+        state.activeQuestions = QUESTION_BANK.filter((q) => q.type === state.selectedSector);
+        document.getElementById("sectorTabs").classList.add("hidden");
+      }
+
+      // Update Header HUD
+      document.getElementById("hudUsername").textContent = state.username;
+      document.getElementById("hudScore").textContent = "0";
+      document.getElementById("hudTelemetry").classList.remove("hidden");
+
+      // Switch screens
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.add("hidden");
+      document.getElementById("arenaScreen").classList.remove("hidden");
+
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 6. WEB SPEECH API AUDIO TRANSMISSION ENGINE
+    // =========================================================================
+    function playCurrentAudio() {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      if (!("speechSynthesis" in window)) {
+        // Fallback: Automatically reveal transcript if browser lacks SpeechSynthesis
+        state.showTranscript = true;
+        updateTranscriptUI();
+        document.getElementById("audioStatusText").textContent = "TEXT MODE";
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(q.audioScript);
+      utterance.lang = "en-GB"; // Malaysian SPM English standard aligns closely with British/International English
+      utterance.rate = state.speechRate;
+      utterance.pitch = 1.0;
+
+      // Prefer a clear English voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice =
+        voices.find((v) => v.lang.includes("en-GB") && v.name.includes("Female")) ||
+        voices.find((v) => v.lang.includes("en-GB")) ||
+        voices.find((v) => v.lang.startsWith("en"));
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
+      utterance.onstart = () => {
+        state.isPlaying = true;
+        document.getElementById("equalizerBox").classList.add("playing");
+        document.getElementById("audioStatusText").textContent = "TRANSMITTING...";
+        document.getElementById("audioStatusText").classList.add("text-emerald-400");
+      };
+
+      utterance.onend = () => {
+        state.isPlaying = false;
+        document.getElementById("equalizerBox").classList.remove("playing");
+        document.getElementById("audioStatusText").textContent = "COMPLETE";
+        document.getElementById("audioStatusText").classList.remove("text-emerald-400");
+      };
+
+      utterance.onerror = () => {
+        state.isPlaying = false;
+        document.getElementById("equalizerBox").classList.remove("playing");
+        document.getElementById("audioStatusText").textContent = "READY";
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopAudio() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.isPlaying = false;
+      const eq = document.getElementById("equalizerBox");
+      if (eq) eq.classList.remove("playing");
+      const status = document.getElementById("audioStatusText");
+      if (status) {
+        status.textContent = "READY";
+        status.classList.remove("text-emerald-400");
+      }
+    }
+
+    function toggleSpeechRate() {
+      state.speechRate = state.speechRate === 1.0 ? 0.85 : 1.0;
+      document.getElementById("speedLabel").textContent = state.speechRate.toFixed(2).replace(".00", ".0") + "x";
+      if (state.isPlaying) {
+        playCurrentAudio();
+      }
+    }
+
+    function toggleTranscript() {
+      state.showTranscript = !state.showTranscript;
+      updateTranscriptUI();
+    }
+
+    function updateTranscriptUI() {
+      const box = document.getElementById("transcriptBox");
+      const btnText = document.getElementById("transcriptBtnText");
+      if (state.showTranscript) {
+        box.classList.remove("hidden");
+        btnText.textContent = "Hide Transcript";
+      } else {
+        box.classList.add("hidden");
+        btnText.textContent = "Show Transcript";
+      }
+    }
+
+    // =========================================================================
+    // 7. QUESTION RENDERING & INTERACTION LOGIC
+    // =========================================================================
+    function renderCurrentQuestion() {
+      stopAudio();
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const existingAnswer = state.userAnswers[q.id];
+
+      // Update Progress & Counters
+      document.getElementById("currentTaskNum").textContent = state.currentIndex + 1;
+      document.getElementById("totalTaskNum").textContent = total;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const progressPct = Math.max(2, Math.round(((state.currentIndex + 1) / total) * 100));
+      document.getElementById("arenaProgressBar").style.width = `${progressPct}%`;
+
+      // Sector Badge Styling
+      const sectorBadge = document.getElementById("sectorBadge");
+      if (q.type === "mcq") {
+        sectorBadge.textContent = "SECTOR 1: MULTIPLE CHOICE";
+        sectorBadge.className = "px-3 py-1 rounded-full text-xs font-hud font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+      } else if (q.type === "tf") {
+        sectorBadge.textContent = "SECTOR 2: TRUE / FALSE";
+        sectorBadge.className = "px-3 py-1 rounded-full text-xs font-hud font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/40";
+      } else {
+        sectorBadge.textContent = "SECTOR 3: FILL IN THE BLANKS";
+        sectorBadge.className = "px-3 py-1 rounded-full text-xs font-hud font-bold bg-red-500/20 text-red-300 border border-red-500/40";
+      }
+
+      // Difficulty Badge Styling
+      const diffBadge = document.getElementById("difficultyBadge");
+      diffBadge.textContent = `${q.difficulty.toUpperCase()} (LVL ${q.level}/15)`;
+      if (q.difficulty === "Easy") {
+        diffBadge.className = "px-3 py-1 rounded-full text-xs font-hud font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40";
+      } else if (q.difficulty === "Medium") {
+        diffBadge.className = "px-3 py-1 rounded-full text-xs font-hud font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40";
+      } else {
+        diffBadge.className = "px-3 py-1 rounded-full text-xs font-hud font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40";
+      }
+
+      // Update Sector Tabs Highlight (if in Full Quell mode)
+      if (state.mode === "full") {
+        ["mcq", "tf", "fib"].forEach((t) => {
+          const tab = document.getElementById(`tab-${t}`);
+          if (q.type === t) {
+            tab.className = "py-2 px-3 rounded-xl text-xs font-bold border border-yellow-400 bg-yellow-500/20 text-yellow-300 transition text-center";
+          } else {
+            tab.className = "py-2 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-400 hover:text-white transition text-center";
+          }
+        });
+      }
+
+      // Audio & Prompt Content
+      document.getElementById("audioContextTitle").textContent = q.title;
+      document.getElementById("transcriptText").textContent = `"${q.audioScript}"`;
+      document.getElementById("topicTag").textContent = `Topic: ${q.topic}`;
+      document.getElementById("pointsTag").textContent = `+100 PTS`;
+      document.getElementById("questionPrompt").textContent = q.question;
+
+      // Render Input Controls
+      const container = document.getElementById("answerContainer");
+      container.innerHTML = "";
+
+      if (q.type === "mcq" || q.type === "tf") {
+        const gridCols = q.type === "tf" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1";
+        const wrapper = document.createElement("div");
+        wrapper.className = `grid ${gridCols} gap-3`;
+
+        q.options.forEach((opt, idx) => {
+          const letter = q.type === "mcq" ? String.fromCharCode(65 + idx) : (idx === 0 ? "T" : "F");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.optionIdx = idx;
+          btn.className = "option-btn w-full text-left p-4 rounded-2xl border border-slate-700 bg-slate-900/90 hover:border-yellow-400/70 hover:bg-slate-800/90 transition flex items-center gap-3.5";
+
+          if (existingAnswer) {
+            btn.disabled = true;
+            if (idx === q.correctAnswer) {
+              btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-500/20 text-white flex items-center gap-3.5";
+            } else if (idx === existingAnswer.userValue && !existingAnswer.isCorrect) {
+              btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-red-400 bg-red-500/20 text-white flex items-center gap-3.5";
+            } else {
+              btn.className = "option-btn w-full text-left p-4 rounded-2xl border border-slate-800 bg-slate-950/60 text-slate-500 flex items-center gap-3.5";
+            }
+          } else {
+            btn.onclick = () => selectOptionButton(idx);
+          }
+
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center font-hud font-bold text-xs text-yellow-400 flex-shrink-0">
+              ${letter}
+            </span>
+            <span class="text-sm sm:text-base font-medium">${escapeHtml(opt)}</span>
+          `;
+          wrapper.appendChild(btn);
+        });
+        container.appendChild(wrapper);
+      } else if (q.type === "fib") {
+        const fibWrapper = document.createElement("div");
+        fibWrapper.className = "space-y-3";
+        fibWrapper.innerHTML = `
+          <div class="relative">
+            <input
+              type="text"
+              id="fibInput"
+              autocomplete="off"
+              placeholder="Type the missing word from the audio transmission..."
+              ${existingAnswer ? `disabled value="${escapeHtml(existingAnswer.userValue)}"` : ""}
+              class="w-full px-4 py-3.5 rounded-2xl bg-slate-900 border ${
+                existingAnswer
+                  ? existingAnswer.isCorrect
+                    ? "border-emerald-400 text-emerald-300"
+                    : "border-red-400 text-red-300"
+                  : "border-slate-700 focus:border-yellow-400 text-white"
+              } text-base focus:outline-none"
+            />
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span><i class="fa-solid fa-lightbulb text-yellow-400 mr-1"></i> Hint: ${escapeHtml(q.hint)}</span>
+            <span class="font-hud">1 WORD</span>
+          </div>
+        `;
+        container.appendChild(fibWrapper);
+
+        if (!existingAnswer) {
+          const inputEl = document.getElementById("fibInput");
+          inputEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              submitCurrentAnswer();
+            }
+          });
+        }
+      }
+
+      // Navigation & Feedback State
+      document.getElementById("prevBtn").disabled = state.currentIndex === 0;
+
+      if (existingAnswer) {
+        showInstantFeedback(q, existingAnswer.isCorrect, existingAnswer.userValue);
+        document.getElementById("submitAnswerBtn").classList.add("hidden");
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.classList.remove("hidden");
+        nextBtn.innerHTML =
+          state.currentIndex === total - 1
+            ? `Finish & View Rankings <i class="fa-solid fa-flag-checkered ml-1"></i>`
+            : `Next Task <i class="fa-solid fa-chevron-right ml-1"></i>`;
+      } else {
+        document.getElementById("instantFeedbackBox").classList.add("hidden");
+        document.getElementById("submitAnswerBtn").classList.remove("hidden");
+        document.getElementById("nextBtn").classList.add("hidden");
+      }
+    }
+
+    let tempSelectedOption = null;
+
+    function selectOptionButton(selectedIdx) {
+      tempSelectedOption = selectedIdx;
+      document.querySelectorAll(".option-btn").forEach((btn) => {
+        const idx = parseInt(btn.dataset.optionIdx, 10);
+        if (idx === selectedIdx) {
+          btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-yellow-400 bg-yellow-500/15 text-white transition flex items-center gap-3.5 shadow-lg shadow-yellow-500/10";
+        } else {
+          btn.className = "option-btn w-full text-left p-4 rounded-2xl border border-slate-700 bg-slate-900/90 hover:border-yellow-400/70 text-slate-300 transition flex items-center gap-3.5";
+        }
+      });
+    }
+
+    function submitCurrentAnswer() {
+      const q = state.activeQuestions[state.currentIndex];
+      if (state.userAnswers[q.id]) return;
+
+      let userVal = null;
+      let isCorrect = false;
+
+      if (q.type === "mcq" || q.type === "tf") {
+        if (tempSelectedOption === null) {
+          pulseWarning("Please select an option before locking in your answer.");
+          return;
+        }
+        userVal = tempSelectedOption;
+        isCorrect = userVal === q.correctAnswer;
+      } else if (q.type === "fib") {
+        const raw = document.getElementById("fibInput").value.trim();
+        if (!raw) {
+          pulseWarning("Please type your missing word answer first.");
+          return;
+        }
+        userVal = raw;
+        const normalized = raw.toLowerCase().replace(/[.,!?]/g, "");
+        isCorrect = q.acceptedAnswers.some((ans) => ans.toLowerCase() === normalized);
+      }
+
+      const pointsEarned = isCorrect ? 100 : 0;
+      state.score += pointsEarned;
+      state.userAnswers[q.id] = {
+        userValue: userVal,
+        isCorrect,
+        pointsEarned
+      };
+      tempSelectedOption = null;
+
+      // Update HUD Score
+      document.getElementById("hudScore").textContent = state.score.toLocaleString();
+
+      // Re-render question in locked feedback state
+      renderCurrentQuestion();
+    }
+
+    function pulseWarning(msg) {
+      const fb = document.getElementById("instantFeedbackBox");
+      fb.className = "rounded-2xl p-4 border border-amber-500/50 bg-amber-500/10 text-amber-200";
+      document.getElementById("feedbackIcon").className = "w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0";
+      document.getElementById("feedbackIcon").innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+      document.getElementById("feedbackTitle").textContent = "Action Required";
+      document.getElementById("feedbackExplanation").textContent = msg;
+      fb.classList.remove("hidden");
+    }
+
+    function showInstantFeedback(q, isCorrect, userVal) {
+      const fb = document.getElementById("instantFeedbackBox");
+      const icon = document.getElementById("feedbackIcon");
+      const title = document.getElementById("feedbackTitle");
+      const exp = document.getElementById("feedbackExplanation");
+
+      if (isCorrect) {
+        fb.className = "rounded-2xl p-4 sm:p-5 border border-emerald-500/50 bg-emerald-500/10";
+        icon.className = "w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0";
+        icon.innerHTML = `<i class="fa-solid fa-check"></i>`;
+        title.className = "font-bold text-base text-emerald-300";
+        title.textContent = "Correct Transmission Decoded! (+100 PTS)";
+      } else {
+        fb.className = "rounded-2xl p-4 sm:p-5 border border-red-500/50 bg-red-500/10";
+        icon.className = "w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center flex-shrink-0";
+        icon.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+        title.className = "font-bold text-base text-red-300";
+        const correctText =
+          q.type === "fib" ? q.correctAnswer : q.options[q.correctAnswer];
+        title.textContent = `Incorrect — Verified Answer: ${correctText}`;
+      }
+
+      exp.textContent = q.explanation;
+      fb.classList.remove("hidden");
+    }
+
+    function navigateTask(delta) {
+      tempSelectedOption = null;
+      const nextIdx = state.currentIndex + delta;
+      if (nextIdx < 0) return;
+
+      if (nextIdx >= state.activeQuestions.length) {
+        completeArenaEvaluation();
+        return;
+      }
+
+      state.currentIndex = nextIdx;
+      renderCurrentQuestion();
+    }
+
+    function jumpToSector(type) {
+      tempSelectedOption = null;
+      const idx = state.activeQuestions.findIndex((q) => q.type === type);
+      if (idx !== -1) {
+        state.currentIndex = idx;
+        renderCurrentQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 8. COMPLETION, FEEDBACK AUDIT & LEADERBOARD RANKING
+    // =========================================================================
+    function completeArenaEvaluation() {
+      stopAudio();
+
+      const totalTasks = state.activeQuestions.length;
+      let totalCorrect = 0;
+      let mcqCorrect = 0, tfCorrect = 0, fibCorrect = 0;
+
+      state.activeQuestions.forEach((q) => {
+        const ans = state.userAnswers[q.id];
+        if (ans && ans.isCorrect) {
+          totalCorrect++;
+          if (q.type === "mcq") mcqCorrect++;
+          if (q.type === "tf") tfCorrect++;
+          if (q.type === "fib") fibCorrect++;
+        }
+      });
+
+      const accuracy = Math.round((totalCorrect / totalTasks) * 100);
+
+      // Save to Leaderboard
+      const updatedBoard = savePlayerToLeaderboard({
+        username: state.username,
+        district: state.district,
+        score: state.score,
+        correct: totalCorrect,
+        total: totalTasks,
+        accuracy
+      });
+
+      const playerRank =
+        updatedBoard.findIndex(
+          (p) => p.username.toLowerCase() === state.username.toLowerCase()
+        ) + 1;
+
+      // Populate Summary Stats
+      document.getElementById("finalScoreStat").textContent = state.score.toLocaleString();
+      document.getElementById("finalCorrectStat").textContent = `${totalCorrect} / ${totalTasks}`;
+      document.getElementById("finalAccuracyStat").textContent = `${accuracy}%`;
+      document.getElementById("finalRankStat").textContent = `#${playerRank}`;
+
+      if (state.mode === "full") {
+        document.getElementById("breakdownMcq").textContent = `${mcqCorrect} / 15 Correct`;
+        document.getElementById("breakdownTf").textContent = `${tfCorrect} / 15 Correct`;
+        document.getElementById("breakdownFib").textContent = `${fibCorrect} / 15 Correct`;
+      } else {
+        document.getElementById("breakdownMcq").textContent =
+          state.selectedSector === "mcq" ? `${mcqCorrect} / 15 Correct` : "Not Played";
+        document.getElementById("breakdownTf").textContent =
+          state.selectedSector === "tf" ? `${tfCorrect} / 15 Correct` : "Not Played";
+        document.getElementById("breakdownFib").textContent =
+          state.selectedSector === "fib" ? `${fibCorrect} / 15 Correct` : "Not Played";
+      }
+
+      // Dynamic Tribute Title
+      const headline = document.getElementById("resultHeadline");
+      if (accuracy >= 80) {
+        headline.textContent = `Victor of the 50th Quarter Quell, ${state.username}!`;
+      } else if (accuracy >= 50) {
+        headline.textContent = `Arena Survivor: ${state.username}`;
+      } else {
+        headline.textContent = `Arena Evaluation Complete: ${state.username}`;
+      }
+
+      // Render Updated Leaderboard & Detailed Answer Review
+      renderLeaderboardTable("resultsLeaderboardBody", state.username);
+      renderReviewLog("all");
+
+      // Show Results Screen
+      document.getElementById("arenaScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewLog(filter) {
+      // Update filter button styles
+      ["all", "correct", "incorrect"].forEach((f) => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === filter) {
+          btn.className = "px-3 py-1.5 rounded-lg bg-yellow-500 text-slate-950 font-bold";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700";
+        }
+      });
+
+      const container = document.getElementById("reviewLogContainer");
+      const items = state.activeQuestions.filter((q) => {
+        const ans = state.userAnswers[q.id];
+        const isCorrect = ans ? ans.isCorrect : false;
+        if (filter === "correct") return isCorrect;
+        if (filter === "incorrect") return !isCorrect;
+        return true;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">No tasks match this filter.</p>`;
+        return;
+      }
+
+      container.innerHTML = items.map((q, idx) => {
+        const ans = state.userAnswers[q.id];
+        const isCorrect = ans ? ans.isCorrect : false;
+
+        let userAnswerDisplay = "No answer submitted";
+        if (ans) {
+          if (q.type === "fib") {
+            userAnswerDisplay = ans.userValue;
+          } else {
+            userAnswerDisplay = q.options[ans.userValue];
+          }
+        }
+
+        const correctAnswerDisplay =
+          q.type === "fib" ? q.correctAnswer : q.options[q.correctAnswer];
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border ${
+            isCorrect ? "border-emerald-500/35 bg-emerald-950/15" : "border-red-500/35 bg-red-950/15"
+          } space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-hud text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">${q.id}</span>
+                <span class="text-xs font-hud text-slate-400">${q.difficulty} • ${q.topic}</span>
+              </div>
+              <span class="text-xs font-hud font-bold px-2.5 py-0.5 rounded-full ${
+                isCorrect ? "bg-emerald-500/20 text-emerald-300" : "bg-red-500/20 text-red-300"
+              }">
+                ${isCorrect ? "✓ CORRECT (+100)" : "✕ INCORRECT (0)"}
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold text-white">${escapeHtml(q.question)}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+              <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                <span class="text-slate-400 block text-[11px] font-hud">YOUR ANSWER:</span>
+                <span class="${isCorrect ? "text-emerald-400 font-semibold" : "text-red-400 font-semibold"}">
+                  ${escapeHtml(userAnswerDisplay)}
+                </span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                <span class="text-slate-400 block text-[11px] font-hud">CORRECT ANSWER:</span>
+                <span class="text-emerald-300 font-semibold">${escapeHtml(correctAnswerDisplay)}</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-400 italic pt-1">
+              <strong class="text-slate-300 not-italic">Audio Note:</strong> ${escapeHtml(q.explanation)}
+            </p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterReviewLog(type) {
+      renderReviewLog(type);
+    }
+
+    // =========================================================================
+    // 9. MODAL & UTILITY HELPERS
+    // =========================================================================
+    function openLeaderboardModal() {
+      renderLeaderboardTable("modalLeaderboardBody", state.username);
+      document.getElementById("leaderboardModal").classList.remove("hidden");
+    }
+
+    function closeLeaderboardModal() {
+      document.getElementById("leaderboardModal").classList.add("hidden");
+    }
+
+    function confirmQuitArena() {
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+    }
+
+    function finishGameEarly() {
+      closeConfirmModal();
+      completeArenaEvaluation();
+    }
+
+    function restartSameUser() {
+      startArenaSession();
+    }
+
+    function switchTribute() {
+      stopAudio();
+      document.getElementById("resultsScreen").classList.add("hidden");
+      document.getElementById("arenaScreen").classList.add("hidden");
+      document.getElementById("hudTelemetry").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      renderLeaderboardTable("loginLeaderboardBody");
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
